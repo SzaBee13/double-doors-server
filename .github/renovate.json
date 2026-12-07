@@ -2,7 +2,7 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "baseBranchPatterns": ["dev"],
   "extends": [
-    "config:recommended", ":dependencyDashboardApproval"
+    "config:recommended"
   ],
   "timezone": "UTC",
   "dependencyDashboard": {
