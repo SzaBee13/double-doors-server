@@ -2,10 +2,12 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "baseBranchPatterns": ["dev"],
   "extends": [
-    "config:recommended", ":dependencyDashboardApproval"
+    "config:recommended"
   ],
   "timezone": "UTC",
-  "dependencyDashboard": false,
+  "dependencyDashboard": {
+    "enabled": false
+  },
   "schedule": ["* 6 * * 1"],
   "ignoreUnstable": true,
   "prHourlyLimit": 0,
