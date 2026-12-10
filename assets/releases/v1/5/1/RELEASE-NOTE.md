@@ -1,6 +1,6 @@
 # DoubleDoors v1.5.1 Release Notes
 
-Release date: TBD
+Release date: 2026-12-10
 
 ## Highlights
 
