@@ -16,7 +16,10 @@ dependencyResolutionManagement {
       url = uri("https://repo.papermc.io/repository/maven-public/")
       content {
         includeGroupByRegex("io\\.papermc(\\..*)?")
-        includeGroup("ca.spottedleaf")
+        includeGroupByRegex("ca\\.spottedleaf(\\..*)?")
+        includeGroupByRegex("org\\.geysermc\\.configurate(\\..*)?")
+        includeGroup("at.yawk.lz4")
+        includeGroup("net.java.dev.jna")
         includeGroup("com.mojang")
         includeGroup("com.velocitypowered")
         includeGroup("me.lucko")

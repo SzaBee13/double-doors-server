@@ -32,7 +32,7 @@ For detailed documentation, see the [documentation](https://doubledoors.szabee.m
 
 ## Compatibility
 
-- Supports Minecraft Java Edition `1.21.x`, `26.1.x`, `26.2.x`, and `26.3.x`.
+- Supports Minecraft Java Edition `1.21.x`, `26.1.x`, `26.2.x`, `26.3.x`, and `26.4.x`.
 
 ### Geyser / Floodgate
 

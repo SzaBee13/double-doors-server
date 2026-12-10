@@ -7,7 +7,7 @@ This file tells AI coding agents how to work effectively in this repository.
 | Item | Value |
 | --- | --- |
 | Language | Java 25+ |
-| Framework | Bukkit/Spigot 1.21.x, 26.1.x, 26.2.x, 26.3.x |
+| Framework | Bukkit/Spigot 1.21.x, 26.1.x, 26.2.x, 26.3.x, 26.4.x |
 | Build | Gradle (`./gradlew build`) |
 | Output | `loaders/bukkit/build/libs/doubledoors-bukkit-<version>.jar`, `loaders/velocity/build/libs/doubledoors-velocity-<version>.jar` (shaded) |
 
