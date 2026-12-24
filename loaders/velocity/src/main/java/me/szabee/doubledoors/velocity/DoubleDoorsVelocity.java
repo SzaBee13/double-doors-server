@@ -5,9 +5,11 @@ import com.velocitypowered.api.event.Subscribe;
 import com.velocitypowered.api.event.proxy.ProxyInitializeEvent;
 import com.velocitypowered.api.event.proxy.ProxyShutdownEvent;
 import com.velocitypowered.api.plugin.Plugin;
+import com.velocitypowered.api.plugin.PluginContainer;
 import com.velocitypowered.api.plugin.annotation.DataDirectory;
 import com.velocitypowered.api.proxy.ProxyServer;
-import dev.faststats.velocity.VelocityContext;
+import dev.faststats.FastStatsContext;
+import dev.faststats.velocity.FastStatsVelocity;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -44,7 +46,7 @@ public final class DoubleDoorsVelocity {
   private boolean geyserPresent;
   private boolean floodgatePresent;
   private boolean heartbeatEnabled;
-  private VelocityContext metricsContext;
+  private FastStatsContext metricsContext;
 
   /**
    * Creates the Velocity plugin instance.
@@ -87,13 +89,13 @@ public final class DoubleDoorsVelocity {
 
       if (token != null) {
         try {
-          var pluginContainer = proxyServer
+          PluginContainer pluginContainer = proxyServer
             .getPluginManager()
             .getPlugin("doubledoors-velocity")
             .orElseThrow(() ->
               new RuntimeException("Could not find own plugin container")
             );
-          VelocityContext context = new VelocityContext.Factory(
+          FastStatsContext context = FastStatsVelocity.builder(
             pluginContainer,
             proxyServer,
             logger,
@@ -101,7 +103,7 @@ public final class DoubleDoorsVelocity {
           )
             .token(token)
             .metrics(factory -> factory.create())
-            .create();
+            .build();
           context.ready();
           metricsContext = context;
         } catch (RuntimeException e) {

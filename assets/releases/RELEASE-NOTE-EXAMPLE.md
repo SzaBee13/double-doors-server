@@ -32,8 +32,15 @@ Release date: YYYY-MM-DD
 <details>
 <summary>Developer Notes</summary>
 <ul>
-  <li>Updated dependencies.</li>
+  <li>Api Updates</li>
 </ul>
+</details>
+
+<details>
+<summary>Dependency Updates</summary>
+<div class="table-wrapper">
+  <table><thead><tr><th align="left">Package</th><th align="right">Old Version</th><th align="right">New Version</th></tr></thead><tbody></tbody></table>
+</div>
 </details>
 
 ## Upgrade Guide

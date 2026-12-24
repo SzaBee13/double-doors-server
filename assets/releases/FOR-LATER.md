@@ -2,6 +2,10 @@
 
 This file contains updates that we need to document in a later release when that comes.
 
+## Developer Notes
+
+- Updated Bukkit and Velocity FastStats integrations for the 0.33.1 API.
+
 ## Dependency Updates
 
 | Package | Old Version | New Version |

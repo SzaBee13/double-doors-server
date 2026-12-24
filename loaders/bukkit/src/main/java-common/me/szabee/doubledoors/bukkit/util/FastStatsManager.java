@@ -1,8 +1,9 @@
 package me.szabee.doubledoors.bukkit.util;
 
 import dev.faststats.ErrorTracker;
-import dev.faststats.bukkit.BukkitContext;
-import dev.faststats.bukkit.BukkitMetrics;
+import dev.faststats.FastStatsContext;
+import dev.faststats.Metrics;
+import dev.faststats.bukkit.FastStatsBukkit;
 import dev.faststats.data.Metric;
 import java.util.ArrayList;
 import java.util.List;
@@ -19,7 +20,7 @@ import org.bukkit.scheduler.BukkitTask;
  * Manages FastStats anonymous metrics for DoubleDoors.
  *
  * <p>FastStats invokes metric suppliers on an asynchronous scheduler
- * ({@code BukkitContext.scheduleAtFixedRate} uses the async scheduler or
+ * (FastStats' async scheduler uses the async scheduler or
  * {@code runTaskTimerAsynchronously}). Bukkit state therefore must never be
  * touched inside a supplier: this manager maintains main-thread-computed
  * snapshots of everything that requires live server access, and suppliers only
@@ -39,7 +40,7 @@ public final class FastStatsManager {
   private static final long SNAPSHOT_REFRESH_PERIOD_TICKS = 1200L;
 
   private final JavaPlugin plugin;
-  private volatile BukkitContext metricsContext;
+  private volatile FastStatsContext metricsContext;
   private volatile BukkitTask snapshotTask;
   private volatile PluginConfig activeConfig;
   private volatile String[] perPlayerLocaleSnapshot = new String[0];
@@ -86,17 +87,17 @@ public final class FastStatsManager {
     );
 
     try {
-      BukkitContext context = new BukkitContext.Factory(plugin, token)
+      FastStatsContext context = FastStatsBukkit.builder(plugin)
+        .token(token)
         .metrics(factory -> {
-          BukkitMetrics.Factory bFactory = (BukkitMetrics.Factory) factory;
-          addMetrics(bFactory, config);
-          return bFactory.create();
+          addMetrics(factory, config);
+          return factory.create();
         })
         .errorTrackerService(
           ErrorTracker.contextAware(getClass().getClassLoader())
         )
-        .create();
-      context.getLoggerFactory().setDebug(config.isDebug());
+        .build();
+
       context.ready();
       metricsContext = context;
       startSnapshotRefreshTask();
@@ -118,7 +119,7 @@ public final class FastStatsManager {
       task.cancel();
       snapshotTask = null;
     }
-    BukkitContext ctx = metricsContext;
+    FastStatsContext ctx = metricsContext;
     if (ctx != null) {
       try {
         ctx.shutdown();
@@ -133,7 +134,7 @@ public final class FastStatsManager {
   }
 
   private void addMetrics(
-    BukkitMetrics.Factory factory,
+    Metrics.Factory factory,
     PluginConfig config
   ) {
     factory
