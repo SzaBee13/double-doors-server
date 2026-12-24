@@ -29,7 +29,7 @@
     {
       "matchPackageNames": ["io.papermc.paperweight.userdev", "com.gradleup.shadow"],
       "groupName": "build tools",
-      "allowedVersions": "!/[-.]?snapshot$/i"
+      "ignoreUnstable": true
     },
     {
       "matchPackageNames": ["dev.faststats.metrics:**"],
